@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tori ✨ The Official Website</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fdf6f0;
+            color: #2a2a2a;
+            overflow-x: hidden;
+        }
+        
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #fdf6f0 40%, #e8f5e9 100%);
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '🍞';
+            font-size: 80px;
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            opacity: 0.3;
+            animation: bread 3s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '📚';
+            font-size: 60px;
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            opacity: 0.2;
+            animation: bread 4s ease-in-out infinite reverse;
+        }
+        
+        @keyframes bread {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        .hero-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #fff;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #e91e63, #ff6f00, #e91e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3em;
+            color: #777;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+        
+        .hero .tagline {
+            font-size: 1.05em;
+            color: #555;
+            max-width: 550px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .badge.pink { background: #fce4ec; color: #c2185b; }
+        .badge.green { background: #e8f5e9; color: #2e7d32; }
+        .badge.orange { background: #fff3e0; color: #e65100; }
+        .badge.purple { background: #f3e5f5; color: #7b1fa2; }
+        .badge.blue { background: #e3f2fd; color: #1565c0; }
+        
+        /* SECTIONS */
+        section {
+            padding: 70px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            color: #c2185b;
+        }
+        
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #e65100;
+        }
+        
+        .card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .card .emoji { font-size: 2.5em; margin-bottom: 15px; }
+        
+        /* PHOTO GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery .caption {
+            text-align: center;
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        /* TEXAS ROADHOUSE */
+        .bread-section {
+            background: linear-gradient(135deg, #3e2723, #5d4037);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+            color: #fff;
+        }
+        
+        .bread-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #ffcc80;
+            margin-bottom: 15px;
+        }
+        
+        .bread-section img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            margin: 20px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        
+        /* DOTTY */
+        .dotty-section {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .dotty-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .stat {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        
+        .stat .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: #c2185b;
+        }
+        
+        .stat .label {
+            color: #999;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        
+        /* GYM */
+        .gym-section {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .gym-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+        
+        /* FACETIME CALLOUT */
+        .facetime-section {
+            background: #fff;
+            border: 3px solid #e91e63;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .facetime-section img {
+            width: 250px;
+            border-radius: 30px;
+            margin: 15px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #bbb;
+            font-size: 0.85em;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+        
+        footer .heart { color: #e91e63; }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <img src="photos/fitting-room.jpg" class="hero-photo" alt="Tori">
+        <h1>TORI</h1>
+        <p class="subtitle">Baker. Reader. Nature Girl. Food Enthusiast. Dog Mom.</p>
+        <p class="tagline">The kind of girl who'll read a novel in the park, bake you the best bread you've ever had, and then eat an entire basket of Texas Roadhouse rolls without blinking. A queen, honestly.</p>
+        <div>
+            <span class="badge pink">🍰 Bakery Girl</span>
+            <span class="badge green">🌿 Outdoor Soul</span>
+            <span class="badge orange">🍞 Bread Obsessed</span>
+            <span class="badge purple">📚 Bookworm</span>
+            <span class="badge blue">💪 Future Gym Rat</span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section>
+        <h2>✨ Who Is Tori?</h2>
+        
+        <div class="card">
+            <div class="emoji">🍰</div>
+            <h3>The Bakery Queen</h3>
+            <p>Tori works at a bakery, which means she's surrounded by carbs, sugar, and the intoxicating smell of fresh bread all day. Is it the dream job? Absolutely. Does she bring home samples? You better believe it. Max is a lucky man — most guys' girlfriends bring home drama. Tori brings home croissants.</p>
+        </div>
+        
+        <div class="card">
+            <div class="emoji">📚</div>
+            <h3>The Reader</h3>
+            <p>Tori reads. Like, actually reads. Not "I started a book 3 months ago and it's still on my nightstand" reads — she READS reads. Give her a park bench, some sunlight, and a good book and she's gone for hours. The world could be falling apart and she'd finish the chapter first.</p>
+        </div>
+        
+        <div class="card">
+            <div class="emoji">🌿</div>
+            <h3>Outdoor Enthusiast</h3>
+            <p>This girl loves being outside. Not in a "let me post about it on Instagram" way — in a genuine, grass-touching, sun-on-her-face kind of way. Walks, parks, trails, sitting on the porch with coffee — she's about it. Fresh air is her love language.</p>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section>
+        <h2>📸 The Many Faces of Tori</h2>
+        <p style="color: #888; margin-bottom: 20px;">A woman of range. A woman of mystery. A woman who will absolutely threaten you with a knife while smiling.</p>
+        
+        <div class="gallery">
+            <div>
+                <img src="photos/silly-face.jpg" alt="Tori being silly">
+                <p class="caption">The "I'm adorable and I know it" face</p>
+            </div>
+            <div>
+                <img src="photos/knife-girl.jpg" alt="Tori with a knife">
+                <p class="caption">She works at a bakery. The knife is for bread. Probably.</p>
+            </div>
+            <div>
+                <img src="photos/food-run.jpg" alt="Tori with food">
+                <p class="caption">Late night food run. This is love.</p>
+            </div>
+            <div>
+                <img src="photos/scream.jpg" alt="Tori screaming">
+                <p class="caption">When someone says they don't like carbs</p>
+            </div>
+            <div>
+                <img src="photos/fitting-room.jpg" alt="Tori posing">
+                <p class="caption">Main character energy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section>
+        <h2>📊 Tori By The Numbers</h2>
+        <div class="stats">
+            <div class="stat">
+                <div class="number">∞</div>
+                <div class="label">Books Read</div>
+            </div>
+            <div class="stat">
+                <div class="number">1</div>
+                <div class="label">Perfect Dog (Dotty)</div>
+            </div>
+            <div class="stat">
+                <div class="number">847</div>
+                <div class="label">TX Roadhouse Rolls Consumed</div>
+            </div>
+            <div class="stat">
+                <div class="number">0</div>
+                <div class="label">Gym Memberships (so far)</div>
+            </div>
+            <div class="stat">
+                <div class="number">100%</div>
+                <div class="label">Chance She's Cuter Than You</div>
+            </div>
+            <div class="stat">
+                <div class="number">1</div>
+                <div class="label">Very Lucky Boyfriend</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEXAS ROADHOUSE -->
+    <section>
+        <div class="bread-section">
+            <div style="font-size: 3em;">🍞🧈</div>
+            <h3>The Texas Roadhouse Bread & Butter Shrine</h3>
+            <p style="color: #d7ccc8; max-width: 550px; margin: 0 auto; line-height: 1.7;">If Tori could marry a food, it would be Texas Roadhouse bread with cinnamon butter. Not even close. She doesn't go for the steak — she goes for the BREAD. The rolls come out warm, the butter is sweet, and Tori enters a state of pure bliss that science cannot explain. The waiters know. They bring extra. They always bring extra.</p>
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Fresh warm bread rolls">
+            <p style="color: #a1887f; font-style: italic; margin-top: 10px;">"I don't have a problem. I can stop whenever I want." — Tori, on her 9th roll</p>
+        </div>
+    </section>
+
+    <!-- DOTTY -->
+    <section>
+        <div class="dotty-section">
+            <div style="font-size: 3em;">🐶</div>
+            <h3>Dotty — The Real Love of Her Life</h3>
+            <p style="color: #555; max-width: 550px; margin: 0 auto; line-height: 1.7;">Let's be honest — Max is great and all, but Dotty is the true #1. Dotty gets the best spots on the couch, the warmest blankets, and approximately 47 kisses per hour. Dotty lives better than most humans. Dotty knows it. We all know it.</p>
+            <p style="color: #888; margin-top: 15px; font-style: italic;">Max's ranking in Tori's life: 1. Dotty &nbsp; 2. Books &nbsp; 3. TX Roadhouse bread &nbsp; 4. The bakery &nbsp; 5. Max</p>
+        </div>
+    </section>
+
+    <!-- GYM ERA -->
+    <section>
+        <div class="gym-section">
+            <div style="font-size: 3em;">💪</div>
+            <h3>The Gym Era (Coming Soon™)</h3>
+            <p style="color: #37474f; max-width: 550px; margin: 0 auto; line-height: 1.7;">Tori has announced her intention to start going to the gym. This announcement has been made before. It will likely be made again. But THIS time? This time she means it. The yoga pants have been purchased. The water bottle has been selected. The Pinterest board has been created. All that's left is the actual going part. We believe in you, Tori. Truly. Right after one more roll.</p>
+        </div>
+    </section>
+
+    <!-- FACETIME -->
+    <section>
+        <div class="facetime-section">
+            <h2 style="color: #e91e63;">💕 How She Answers FaceTime</h2>
+            <img src="photos/facetime.jpg" alt="Tori answering FaceTime">
+            <p style="color: #888; line-height: 1.7; max-width: 500px; margin: 0 auto;">This is how Tori answers when Max FaceTimes her. With love. With grace. With a gesture that says "I adore you but also I was busy." Relationship goals, honestly.</p>
+        </div>
+    </section>
+
+    <!-- THE REAL STUFF -->
+    <section>
+        <h2>❤️ The Real Talk</h2>
+        <div class="card">
+            <div class="emoji">💝</div>
+            <h3>Why She's Amazing</h3>
+            <p>Behind all the jokes — Tori's genuinely one of a kind. She works hard at the bakery, she's always down for an adventure, she reads because she's curious about the world, she loves the outdoors because she appreciates the simple things, and she takes care of Dotty like family. She's funny, she's real, she doesn't try to be someone she's not, and she chose Max — so she's clearly got terrible judgment, but we love her for it. 😂❤️</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Built with <span class="heart">❤️</span> by Max's AI assistant Charlie</p>
+        <p style="margin-top: 8px;">© 2026 The Official Tori Appreciation Society</p>
+        <p style="margin-top: 15px; color: #ddd;">No Texas Roadhouse rolls were saved in the making of this website. They were all eaten.</p>
+    </footer>
+
+</body>
+</html>
